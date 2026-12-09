@@ -10,9 +10,6 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400&display=swap">
     <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="./retro.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" media="print" onload="this.media='all'">
-    <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"></noscript>
     <!-- Canonical URL -->
     <link rel="canonical" href="https://aguart.github.io/">
     
@@ -24,568 +21,295 @@
     <meta property="og:image" content="https://aguart.github.io/images/animal-2.png">
 
     <link rel="shortcut icon" href="/images/animal-2.png"/>
-    <script>
-        (function () {
-            try {
-                if (localStorage.getItem('aguart-theme-mode') === 'retro') {
-                    document.documentElement.dataset.theme = 'retro';
-                }
-            } catch (error) {
-                console.debug('Theme preference is unavailable.', error);
-            }
-        }());
-    </script>
 </head>
 
 <body>
-    <!-- Theme/Color selection state -->
-    <input type="radio" name="window-toggle" id="terminal-toggle" checked hidden>
-    <input type="radio" name="window-toggle" id="browser-toggle" hidden>
-    <input type="radio" name="window-toggle" id="files-toggle" hidden>
-    <input type="radio" name="window-toggle" id="settings-toggle" hidden>
-    
-    <!-- Settings Section Toggles -->
-    <input type="radio" name="settings-section" id="section-appearance" checked hidden>
-    <input type="radio" name="settings-section" id="section-profile" hidden>
-    <input type="radio" name="settings-section" id="section-system" hidden>
-    
-    <!-- Start Colors -->
-    <input type="radio" name="start-color" id="start-blue" checked hidden>
-    <input type="radio" name="start-color" id="start-purple" hidden>
-    <input type="radio" name="start-color" id="start-green" hidden>
-    <input type="radio" name="start-color" id="start-red" hidden>
-    <input type="radio" name="start-color" id="start-dark" hidden>
-    <input type="radio" name="start-color" id="start-teal" hidden>
-    <input type="radio" name="start-color" id="start-pink" hidden>
-    <input type="radio" name="start-color" id="start-gold" hidden>
-
-    <!-- End Colors -->
-    <input type="radio" name="end-color" id="end-darkblue" checked hidden>
-    <input type="radio" name="end-color" id="end-deep-purple" hidden>
-    <input type="radio" name="end-color" id="end-dark-green" hidden>
-    <input type="radio" name="end-color" id="end-black" hidden>
-    <input type="radio" name="end-color" id="end-orange" hidden>
-    <input type="radio" name="end-color" id="end-cyan" hidden>
-    <input type="radio" name="end-color" id="end-rose" hidden>
-    <input type="radio" name="end-color" id="end-brown" hidden>
-
     <div class="desktop">
         <header class="top-bar">
-            <div class="left-section">
-                <div class="app-menu-container">
-                    <span class="app-menu">Terminal</span>
-                    <div class="app-dropdown">
-                        <label for="terminal-toggle" class="dropdown-item">Terminal</label>
-                        <label for="browser-toggle" class="dropdown-item">Browser</label>
-                        <label for="files-toggle" class="dropdown-item">Files</label>
-                        <label for="settings-toggle" class="dropdown-item">Settings</label>
-                    </div>
+            <details class="app-menu-container" name="top-bar-popups">
+                <summary class="app-menu">Apps</summary>
+                <div class="app-dropdown">
+                    <button type="button" class="dropdown-item" aria-controls="frilldora-window"
+                            aria-expanded="false" data-module="./apps/frilldora/app.js" data-startup>Frilldora</button>
+                    <p class="app-launch-status" id="app-launch-status" role="status"></p>
                 </div>
-                <div class="menu-arrow"><i class="fas fa-chevron-down"></i></div>
-            </div>
+            </details>
             <div class="right-section">
                 <span id="clock" class="clock"></span>
-                <span class="user-name">aguart</span>
+                <details class="top-popover" name="top-bar-popups">
+                    <summary class="color-trigger" aria-label="Background colors" title="Background colors">
+                        <span class="color-preview" aria-hidden="true"></span>
+                    </summary>
+                    <div class="top-popover-panel color-picker">
+                        <h2 class="top-popover-title">Desktop Background</h2>
+                        <fieldset>
+                            <legend>Start color</legend>
+                            <div class="color-grid">
+                                <input type="radio" class="swatch" name="start-color" id="start-blue"
+                                       style="background: #3a7bd5;" aria-label="Blue" title="Blue" checked>
+                                <input type="radio" class="swatch" name="start-color" id="start-purple"
+                                       style="background: #8e44ad;" aria-label="Purple" title="Purple">
+                                <input type="radio" class="swatch" name="start-color" id="start-green"
+                                       style="background: #27ae60;" aria-label="Green" title="Green">
+                                <input type="radio" class="swatch" name="start-color" id="start-red"
+                                       style="background: #e74c3c;" aria-label="Red" title="Red">
+                                <input type="radio" class="swatch" name="start-color" id="start-dark"
+                                       style="background: #2c3e50;" aria-label="Dark" title="Dark">
+                                <input type="radio" class="swatch" name="start-color" id="start-teal"
+                                       style="background: #1abc9c;" aria-label="Teal" title="Teal">
+                                <input type="radio" class="swatch" name="start-color" id="start-pink"
+                                       style="background: #ff758c;" aria-label="Pink" title="Pink">
+                                <input type="radio" class="swatch" name="start-color" id="start-gold"
+                                       style="background: #f1c40f;" aria-label="Gold" title="Gold">
+                                <input type="radio" class="swatch" name="start-color" id="start-apricot"
+                                       style="background: #ffaa85;" aria-label="Apricot" title="Apricot">
+                                <input type="radio" class="swatch" name="start-color" id="start-lilac"
+                                       style="background: #c1a7ef;" aria-label="Lilac" title="Lilac">
+                                <input type="radio" class="swatch" name="start-color" id="start-mint"
+                                       style="background: #a0dcc2;" aria-label="Mint" title="Mint">
+                                <input type="radio" class="swatch" name="start-color" id="start-pistachio"
+                                       style="background: #c6d784;" aria-label="Pistachio" title="Pistachio">
+                            </div>
+                        </fieldset>
+                        <fieldset>
+                            <legend>End color</legend>
+                            <div class="color-grid">
+                                <input type="radio" class="swatch" name="end-color" id="end-darkblue"
+                                       style="background: #001f3f;" aria-label="Dark Blue" title="Dark Blue" checked>
+                                <input type="radio" class="swatch" name="end-color" id="end-deep-purple"
+                                       style="background: #2c003e;" aria-label="Deep Purple" title="Deep Purple">
+                                <input type="radio" class="swatch" name="end-color" id="end-dark-green"
+                                       style="background: #0a2e1a;" aria-label="Dark Green" title="Dark Green">
+                                <input type="radio" class="swatch" name="end-color" id="end-black"
+                                       style="background: #000000;" aria-label="Black" title="Black">
+                                <input type="radio" class="swatch" name="end-color" id="end-orange"
+                                       style="background: #d35400;" aria-label="Orange" title="Orange">
+                                <input type="radio" class="swatch" name="end-color" id="end-cyan"
+                                       style="background: #2c3e50;" aria-label="Cyan" title="Cyan">
+                                <input type="radio" class="swatch" name="end-color" id="end-rose"
+                                       style="background: #ff7eb3;" aria-label="Rose" title="Rose">
+                                <input type="radio" class="swatch" name="end-color" id="end-brown"
+                                       style="background: #3e2723;" aria-label="Brown" title="Brown">
+                                <input type="radio" class="swatch" name="end-color" id="end-midnight-indigo"
+                                       style="background: #292354;" aria-label="Midnight Indigo" title="Midnight Indigo">
+                                <input type="radio" class="swatch" name="end-color" id="end-deep-teal"
+                                       style="background: #124751;" aria-label="Deep Teal" title="Deep Teal">
+                                <input type="radio" class="swatch" name="end-color" id="end-mulberry"
+                                       style="background: #5b2449;" aria-label="Mulberry" title="Mulberry">
+                                <input type="radio" class="swatch" name="end-color" id="end-burnt-umber"
+                                       style="background: #733b2b;" aria-label="Burnt Umber" title="Burnt Umber">
+                            </div>
+                        </fieldset>
+                    </div>
+                </details>
+                <details class="top-popover" name="top-bar-popups">
+                    <summary class="user-name">aguart</summary>
+                    <div class="top-popover-panel">
+                        <h2 class="top-popover-title">Profile</h2>
+                        <dl class="profile-info">
+                            <div>
+                                <dt>Name</dt>
+                                <dd>Alexey Gridnev</dd>
+                            </div>
+                            <div>
+                                <dt>Email</dt>
+                                <dd>alexey.gridnev@gmail.com</dd>
+                            </div>
+                            <div>
+                                <dt>Links</dt>
+                                <dd class="profile-links">
+                                    <a href="https://t.me/aguart">Telegram</a>
+                                    <a href="https://linkedin.com/in/aguart">LinkedIn</a>
+                                    <a href="https://github.com/aguart">GitHub</a>
+                                </dd>
+                            </div>
+                            <div>
+                                <dt>About me</dt>
+                                <dd>
+                                    <p>👋 I am a backend software engineer. I build high-performance backend systems, leveraging AI-driven workflows to accelerate delivery and optimize resource efficiency. My focus is on engineering scalable services that drive cost savings and technical excellence.</p>
+                                    <p>I live on a sunny island Cyprus.</p>
+                                </dd>
+                            </div>
+                        </dl>
+                    </div>
+                </details>
             </div>
         </header>
 
         <main class="workspace">
-            <div class="retro-side-banners" aria-hidden="true">
-                <div class="retro-side-column left">
-                    <div class="retro-side-banner">
-                        <strong>HOMM III LAB</strong>
-                        <img class="retro-app-icon" src="images/Homm3-logo.png" alt="Heroes of Might and Magic III logo" loading="lazy">
-                        <span>Castle rush detected.</span>
-                        <span>One more turn, again.</span>
+            <section class="app-window frilldora-window" id="frilldora-window"
+                     aria-labelledby="frilldora-title" aria-describedby="frilldora-description" hidden>
+                <div class="app-window-header">
+                    <div>
+                        <h2 class="app-window-title" id="frilldora-title">Frilldora</h2>
+                        <p class="frilldora-tagline">Every spy needs a cover story.</p>
                     </div>
-                    <div class="retro-side-banner">
-                        <strong>MIRC HUB</strong>
-                        <img class="retro-app-icon" src="images/Mirc_logo.png" alt="mIRC logo" loading="lazy">
-                        <span>/join #retro-chat</span>
-                        <span>Netsplit survived.</span>
-                    </div>
-                    <div class="retro-side-banner">
-                        <strong>DIAL-UP ARENA</strong>
-                        <span>Ping 380 ms.</span>
-                        <span>Please do not pick up phone.</span>
-                        <span>Still totally playable.</span>
-                    </div>
-                    <div class="retro-side-banner">
-                        <strong>CD-RW CLUB</strong>
-                        <span>Finalizing disc...</span>
-                        <span>Buffer underrun survivor.</span>
-                    </div>
-                    <div class="retro-side-banner">
-                        <strong>CHEAT CODES</strong>
-                        <span>iddqd unavailable.</span>
-                        <span>Try skill and luck.</span>
-                    </div>
+                    <button type="button" class="app-window-close" aria-label="Close Frilldora" title="Close Frilldora"></button>
                 </div>
-                <div class="retro-side-column right">
-                    <div class="retro-side-banner">
-                        <strong>WINAMP ZONE</strong>
-                        <img class="retro-app-icon" src="images/Winamp-logo.png" alt="Winamp logo" loading="lazy">
-                        <span>It really whips.</span>
-                        <span>Neon skin included.</span>
+                <form class="frilldora-form" id="frilldora-form">
+                    <fieldset class="frilldora-modes" id="frilldora-modes" aria-label="Operation">
+                        <label><input type="radio" name="frilldora-mode" value="hide" checked> Hide</label>
+                        <label><input type="radio" name="frilldora-mode" value="reveal"> Reveal</label>
+                        <label><input type="radio" name="frilldora-mode" value="clean"> Clean</label>
+                    </fieldset>
+                    <div class="frilldora-field">
+                        <label for="frilldora-input" id="frilldora-input-label">Visible text</label>
+                        <textarea id="frilldora-input" rows="4" required data-initial-focus></textarea>
                     </div>
-                    <div class="retro-side-banner">
-                        <strong>LAN PARTY 2001</strong>
-                        <span>Bring your CRT.</span>
-                        <span>And 20m extension cord.</span>
+                    <div class="frilldora-field" id="frilldora-secret-field">
+                        <label for="frilldora-secret">Message to hide</label>
+                        <textarea id="frilldora-secret" rows="3"></textarea>
                     </div>
-                    <div class="retro-side-banner">
-                        <strong>LOCAL NET OPS</strong>
-                        <span>IP: 10.6.1.13</span>
-                        <span>DNS: 213.24.19.2</span>
-                        <span>Mask: 255.255.255.0 (/24)</span>
-                        <span>Pro mode: 255.255.0.0 (/16)</span>
-                        <span>Gateway: ask admin (he is afk)</span>
-                    </div>
-                    <div class="retro-side-banner">
-                        <strong>JABBER STATUS</strong>
-                        <img class="retro-app-icon" src="images/Jabber_logo.png" alt="Jabber logo" loading="lazy">
-                        <span>XML online.</span>
-                        <span>Presence: xa.</span>
-                    </div>
-                    <div class="retro-side-banner">
-                        <strong>ICQ ALERT</strong>
-                        <img class="retro-app-icon" src="images/Logo_ICQ.png" alt="ICQ logo" loading="lazy">
-                        <span>Uh-oh message arrived.</span>
-                        <span>Status: away since 2004.</span>
-                    </div>
-                </div>
-            </div>
-            <!-- Settings Window -->
-            <div class="settings-window" id="settings-window">
-                <div class="settings-header">
-                    <div class="settings-title">Settings</div>
-                    <div class="settings-controls">
-                        <label for="terminal-toggle" class="control close" title="Close"></label>
-                    </div>
-                </div>
-                <div class="settings-content">
-                    <aside class="settings-sidebar">
-                        <label for="section-appearance" class="sidebar-item" id="sidebar-appearance">
-                            <i class="fas fa-palette"></i> Appearance
+                    <fieldset class="frilldora-options" id="frilldora-options" aria-label="Message options">
+                        <label>
+                            <input type="checkbox" id="frilldora-compress">
+                            <span id="frilldora-compress-label">Compress</span>
                         </label>
-                        <label for="section-profile" class="sidebar-item" id="sidebar-profile">
-                            <i class="fas fa-user"></i> Profile
+                        <label>
+                            <input type="checkbox" id="frilldora-encrypt">
+                            <span id="frilldora-encrypt-label">Encrypt</span>
                         </label>
-                        <label for="section-system" class="sidebar-item" id="sidebar-system">
-                            <i class="fas fa-cog"></i> System
-                        </label>
-                    </aside>
-                    <section class="settings-main appearance-section">
-                        <h3>Appearance</h3>
-                        <div class="settings-section">
-                            <h4>Desktop Background</h4>
-                            <p>Start Color:</p>
-                            <div class="color-grid">
-                            <label for="start-blue" class="swatch" style="background: #3a7bd5;" title="Blue"></label>
-                            <label for="start-purple" class="swatch" style="background: #8e44ad;" title="Purple"></label>
-                            <label for="start-green" class="swatch" style="background: #27ae60;" title="Green"></label>
-                            <label for="start-red" class="swatch" style="background: #e74c3c;" title="Red"></label>
-                            <label for="start-dark" class="swatch" style="background: #2c3e50;" title="Dark"></label>
-                            <label for="start-teal" class="swatch" style="background: #1abc9c;" title="Teal"></label>
-                            <label for="start-pink" class="swatch" style="background: #ff758c;" title="Pink"></label>
-                            <label for="start-gold" class="swatch" style="background: #f1c40f;" title="Gold"></label>
+                    </fieldset>
+                    <div class="frilldora-field" id="frilldora-password-field" hidden>
+                        <label for="frilldora-password">Password</label>
+                        <input type="password" id="frilldora-password" autocomplete="off" required disabled>
+                    </div>
+                    <button type="submit" class="frilldora-button" id="frilldora-submit">Hide message</button>
+                    <p class="frilldora-status" id="frilldora-status" role="status"></p>
+                    <div class="frilldora-field" id="frilldora-result" hidden>
+                        <div class="frilldora-result-header">
+                            <label for="frilldora-output" id="frilldora-output-label">Text with a hidden message</label>
+                            <button type="button" class="frilldora-button" id="frilldora-copy">Copy</button>
                         </div>
-                        <p>End Color:</p>
-                        <div class="color-grid">
-                            <label for="end-darkblue" class="swatch" style="background: #001f3f;" title="Dark Blue"></label>
-                            <label for="end-deep-purple" class="swatch" style="background: #2c003e;" title="Deep Purple"></label>
-                            <label for="end-dark-green" class="swatch" style="background: #0a2e1a;" title="Dark Green"></label>
-                            <label for="end-black" class="swatch" style="background: #000000;" title="Black"></label>
-                            <label for="end-orange" class="swatch" style="background: #d35400;" title="Orange"></label>
-                            <label for="end-cyan" class="swatch" style="background: #2c3e50;" title="Cyan"></label>
-                            <label for="end-rose" class="swatch" style="background: #ff7eb3;" title="Rose"></label>
-                            <label for="end-brown" class="swatch" style="background: #3e2723;" title="Brown"></label>
-                        </div>
-                        <div class="retro-mode-row">
-                            <div>
-                                <div class="retro-mode-title">
-                                    <h4>Retro mode</h4>
-                                    <span id="retro-mode-state" class="retro-mode-state" data-state="off" aria-live="polite">OFF</span>
-                                </div>
-                                <p>Enable a full 90s website style easter egg.</p>
-                            </div>
-                            <label class="retro-mode-switch" for="retro-mode-toggle" aria-label="Toggle retro mode">
-                                <input type="checkbox" id="retro-mode-toggle">
-                                <span class="retro-mode-slider"></span>
-                            </label>
-                        </div>
-                        </div>
-                    </section>
-                    <section class="settings-main profile-section">
-                        <h3>Profile</h3>
-                        <div class="settings-section">
-                            <div class="profile-info">
-                                <div class="profile-field">
-                                    <label>Name</label>
-                                    <span>Alexey Gridnev</span>
-                                </div>
-                                <div class="profile-field">
-                                    <label>Email</label>
-                                    <span>alexey.gridnev@gmail.com</span>
-                                </div>
-                                <div class="profile-field">
-                                    <label>About me</label>
-                                    <p>👋 I am a backend software engineer. I build high-performance backend systems, leveraging AI-driven workflows to accelerate delivery and optimize resource efficiency. My focus is on engineering scalable services that drive cost savings and technical excellence.</p>
-                                    <p style="margin-top: 10px;">I live on a sunny island Cyprus.</p>
-                                </div>
-                            </div>
-                        </div>
-                    </section>
-                    <section class="settings-main system-section">
-                        <h3>System</h3>
-                        <p>System settings coming soon...</p>
-                    </section>
-                </div>
-            </div>
-            <div class="terminal-window" id="terminal-window">
-                <div class="terminal-header">
-                    <div class="terminal-title">Terminal - aguart@localhost: ~</div>
-                <div class="terminal-controls">
-                    <label for="terminal-toggle" class="control close" title="Close"></label>
-                    <label for="terminal-toggle" class="control minimize" title="Minimize"></label>
-                    <label for="terminal-toggle" class="control maximize" title="Maximize"></label>
-                </div>
-                </div>
-                <div class="terminal-content">
-                    <div class="container">
-                        <pre><code><span class="prompt">aguart@localhost</span> /usr/local $ <span class="prompt-text">whoami</span></code></pre>
-                        <a href="mailto:alexey.gridnev@gmail.com"><h1>Alexey Gridnev</h1></a>, 👋 I am a backend software engineer.
-                        Ex: <a href="https://kaspersky.com" target="_blank">Kaspersky</a>,
-                        <a href="https://wbtech.wildberries.ru" target="_blank">Wildberries</a>,
-                        <a href="https://megafon.ru" target="_blank">MegaFon</a>
-                        <br>
-                        I build high-performance backend systems, leveraging AI-driven workflows to accelerate delivery and optimize resource efficiency. My focus is on engineering scalable services that drive cost savings and technical excellence.
-                        <pre><code><span class="prompt">aguart@localhost</span> /usr/local $ <span class="prompt-text">cat my-experience.json</span></code></pre>
-                        <span class="name">{</span>
-                        <ul>
-                            <li>
-                                <span class="name">"Information Technologies":</span>
-                                <span class="value">"20+ years"</span>
-                                <span class="name">,</span>
-                            </li>
-                            <li>
-                                <span class="name">"Network Engineering":</span>
-                                <span class="value">"15+ years"</span>
-                                <span class="name">,</span>
-                            </li>
-                            <li>
-                                <span class="name">"Software Developing":</span>
-                                <span class="value">"10+ years"</span>
-                                <span class="name">,</span>
-                            </li>
-                            <li>
-                                <span class="name">"Golang":</span>
-                                <span class="value">"10+ years"</span>
-                                <span class="name">,</span>
-                            </li>
-                           <li>
-                               <span class="name">"Cybersecurity":</span>
-                                <span class="value">"2+ years"</span>
-                           </li>
-                        </ul>
-                        <span class="name">}</span>
-
-                        <pre><code><span class="prompt">aguart@localhost</span> /usr/local $ <span class="prompt-text">whereis</span></code></pre>
-                        I live on a sunny island Cyprus.<br>
-                        You can contact me on <a href="https://t.me/aguart" target="_blank">telegram</a> or <a href="https://www.linkedin.com/in/aguart/" target="_blank">linkedin</a>    
-                        <pre><code><span class="prompt">aguart@localhost</span> /usr/local $ <span class="prompt-text">cat my-skills.json</span></code></pre>
+                        <textarea id="frilldora-output" rows="4" readonly></textarea>
+                    </div>
+                    <div class="frilldora-description">
+                        <p id="frilldora-description">Send a hidden note inside an ordinary message. The text you share still looks like the original.</p>
                         <p>
-                            <span class="name">{</span>
-                            <ul>
-                                <li>
-                                    <span class="name">"Langs":</span>
-                                    <span class="name">[</span>
-                                    <span class="value">"Golang"</span>
-                                    <span class="name">],</span>
-                                </li>
-                                <li>
-                                    <span class="name">"AI":</span>
-                                    <span class="name">[</span>
-                                    <span class="value">"Claude Code",</span>
-                                    <span class="value">"Copilot",</span>
-                                    <span class="value">"Junie"</span>
-                                    <span class="name">],</span>
-                                </li>
-                                <li>
-                                    <span class="name">"Sql":</span>
-                                    <span class="name">[</span>
-                                    <span class="value">"PostgreSQL",</span>
-                                    <span class="value">"MySQL",</span>
-                                    <span class="value">"MSSQL"</span>
-                                    <span class="name">],</span>
-                                </li>
-                                <li>
-                                    <span class="name">"NoSql":</span>
-                                    <span class="name">[</span>
-                                    <span class="value">"MongoDB",</span>
-                                    <span class="value">"Redis",</span>
-                                    <span class="value">"ScyllaDB",</span>
-                                    <span class="value">"Cassandra"</span>
-                                    <span class="name">],</span>
-                                </li>                
-                                <li>
-                                    <span class="name">"Queues":</span>
-                                    <span class="name">[</span>
-                                    <span class="value">"Kafka",</span>
-                                    <span class="value">"RabbitMQ",</span>
-                                    <span class="value">"NATS"</span>
-                                    <span class="name">],</span>
-                                </li>
-                                <li>
-                                    <span class="name">"Containerization":</span>
-                                    <span class="name">[</span>
-                                    <span class="value">"Docker",</span>
-                                    <span class="value">"Kubernetes",</span>
-                                    <span class="value">"OpenShift"</span>
-                                    <span class="name">],</span>
-                                </li>
-                                <li>
-                                    <span class="name">"Monitoring":</span>
-                                    <span class="name">[</span>
-                                    <span class="value">"Prometheus",</span>
-                                    <span class="value">"Grafana",</span>
-                                    <span class="value">"Kibana",</span>
-                                    <span class="value">"Elastic",</span>
-                                    <span class="value">"Zabbix",</span>
-                                    <span class="value">"Splunk"</span>
-                                    <span class="name">],</span>
-                                </li>
-                                <li>
-                                    <span class="name">"Git":</span>
-                                    <span class="name">[</span>
-                                    <span class="value">"Gitlab",</span>
-                                    <span class="value">"Github",</span>
-                                    <span class="value">"Bitbucket",</span>
-                                    <span class="value">"MS Azure"</span>
-                                    <span class="name">],</span>
-                                </li>
-                                <li>
-                                    <span class="name">"CI/CD":</span>
-                                    <span class="name">[</span>
-                                    <span class="value">"Jenkins",</span>
-                                    <span class="value">"Consul"</span>
-                                    <span class="name">],</span>
-                                </li>
-                                <li>
-                                    <span class="name">"OS":</span>
-                                    <span class="name">[</span>
-                                    <span class="value">"*nix",</span>
-                                    <span class="value">"Windows",</span>
-                                    <span class="value">"macOS"</span>
-                                    <span class="name">],</span>
-                                </li>
-                                <li>
-                                    <span class="name">"Protocols":</span>
-                                    <span class="name">[</span>
-                                    <span class="value">"http",</span>
-                                    <span class="value">"grpc",</span>
-                                    <span class="value">"s3",</span>
-                                    <span class="value">"smtp",</span>
-                                    <span class="value">"vpn",</span>
-                                    <span class="value">"ip",</span>
-                                    <span class="value">"tcp",</span>
-                                    <span class="value">"udp"</span>
-                                    <span class="name">],</span>
-                                </li>
-                                <li>
-                                    <span class="name">"Security":</span>
-                                    <span class="name">[</span>
-                                    <span class="value">"certificates",</span>
-                                    <span class="value">"ssl",</span>
-                                    <span class="value">"tls",</span>
-                                    <span class="value">"encryption"</span>
-                                    <span class="name">],</span>
-                                </li>
-                                <li>
-                                    <span class="name">"Other":</span>
-                                    <span class="name">[</span>
-                                    <span class="value">"Temporal"</span>
-                                    <span class="name">]</span>
-                                </li>
-                            </ul>    
-                            <span class="name">}</span>
+                            <strong>Hide.</strong> Enter “See you tomorrow.” in <strong>Visible text</strong> and
+                            “Bring the blue notebook.” in <strong>Message to hide</strong>.
+                            Click <strong>Hide message</strong>, then copy and share the result.
+                        </p>
+                        <p>
+                            <strong>Reveal.</strong> Paste the shared text, match the sender’s compression and encryption settings,
+                            and use the same password if the note was encrypted. Then click <strong>Reveal message</strong>.
+                        </p>
+                        <p>
+                            <strong>Clean.</strong> Paste text and click <strong>Clean text</strong> to remove hidden notes and
+                            other invisible characters. Some emoji may look different afterward.
+                        </p>
                     </div>
-                </div>
-            </div>
-
-            <div class="browser-window" id="browser-window">
-                <div class="browser-header">
-                    <div class="browser-address-bar">
-                        <label for="terminal-toggle" class="browser-dot" style="background: #ff5f56; cursor: pointer;" title="Close"></label>
-                        <span class="browser-dot" style="background: #ffbd2e;"></span>
-                        <span class="browser-dot" style="background: #27c93f;"></span>
-                        <div class="address-input">https://aguart.github.io/links</div>
-                    </div>
-                </div>
-                <div class="browser-content">
-                    <div class="links-container">
-                        <h2>My Resources</h2>
-                        <ul class="resource-links">
-                            <li>
-                                <a href="https://www.linkedin.com/in/aguart/" target="_blank" class="resource-item">
-                                    <i class="fab fa-linkedin icon" style="color: #0077b5;"></i> LinkedIn
-                                </a>
-                            </li>
-                            <li>
-                                <a href="https://github.com/aguart" target="_blank" class="resource-item">
-                                    <i class="fab fa-github icon" style="color: #333;"></i> GitHub
-                                </a>
-                            </li>
-                            <li>
-                                <a href="https://t.me/aguart" target="_blank" class="resource-item">
-                                    <i class="fab fa-telegram icon" style="color: #229ED9;"></i> Telegram
-                                </a>
-                            </li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Files Window -->
-            <div class="files-window" id="files-window">
-                <div class="files-header">
-                    <div class="files-title">File Manager</div>
-                    <div class="files-controls">
-                        <label for="terminal-toggle" class="control close" title="Close"></label>
-                    </div>
-                </div>
-                <div class="files-content">
-                    <aside class="files-sidebar">
-                        <div class="sidebar-group">
-                            <div class="group-title">Favorites</div>
-                            <div class="sidebar-item active"><i class="fas fa-home"></i> Home</div>
-                            <div class="sidebar-item"><i class="fas fa-file-alt"></i> Documents</div>
-                            <div class="sidebar-item"><i class="fas fa-image"></i> Images</div>
-                        </div>
-                    </aside>
-                    <div class="files-main">
-                        <div class="file-grid">
-                            <div class="file-item">
-                                <i class="fas fa-file-pdf file-icon" style="color: #ff5f56;"></i>
-                                <span class="file-name">CV_Alexey_Gridnev.pdf</span>
-                            </div>
-                            <div class="file-item">
-                                <i class="fas fa-file-code file-icon" style="color: #27ae60;"></i>
-                                <span class="file-name">main.go</span>
-                            </div>
-                            <div class="file-item">
-                                <i class="fas fa-image file-icon" style="color: #3a7bd5;"></i>
-                                <span class="file-name">profile_photo.jpg</span>
-                            </div>
-                            <div class="file-item">
-                                <i class="fas fa-file-alt file-icon" style="color: #888;"></i>
-                                <span class="file-name">notes.txt</span>
-                            </div>
-                            <div class="file-item">
-                                <i class="fas fa-folder file-icon" style="color: #f1c40f;"></i>
-                                <span class="file-name">projects</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
+                </form>
+            </section>
         </main>
-
-        <footer class="dock-container">
-            <div class="dock">
-                <label for="terminal-toggle" class="dock-item" title="Terminal">
-                    <img src="images/icons/terminal.svg" class="dock-icon" alt="Terminal" width="42" height="42">
-                </label>
-                <label for="browser-toggle" class="dock-item" title="Browser">
-                    <img src="images/icons/browser.svg" class="dock-icon" alt="Browser" width="42" height="42">
-                </label>
-                <label for="files-toggle" class="dock-item" title="Files">
-                    <img src="images/icons/files.svg" class="dock-icon" alt="Files" width="42" height="42">
-                </label>
-                <label for="settings-toggle" class="dock-item" title="Settings">
-                    <img src="images/icons/settings.svg" class="dock-icon" alt="Settings" width="42" height="42">
-                </label>
-            </div>
-        </footer>
     </div>
 
     <script>
-        const THEME_STORAGE_KEY = 'aguart-theme-mode';
         const CLOCK_OPTIONS = {
-            year: 'numeric', 
-            month: '2-digit', 
-            day: '2-digit', 
-            hour: '2-digit', 
-            minute: '2-digit' 
+            year: 'numeric',
+            month: '2-digit',
+            day: '2-digit',
+            hour: '2-digit',
+            minute: '2-digit'
         };
         const clockEl = document.getElementById('clock');
-        const appMenu = document.querySelector('.app-menu');
-        const appDropdown = document.querySelector('.app-dropdown');
-        const menuArrow = document.querySelector('.menu-arrow');
-        const retroModeToggle = document.getElementById('retro-mode-toggle');
-        const retroModeState = document.getElementById('retro-mode-state');
-        const toggles = ['terminal', 'browser', 'files', 'settings'].map(id => document.getElementById(id + '-toggle'));
-
-        function persistThemeMode(mode) {
-            try {
-                localStorage.setItem(THEME_STORAGE_KEY, mode);
-            } catch (error) {
-                console.debug('Theme preference could not be saved.', error);
-            }
-        }
-
-        function setRetroMode(enabled) {
-            if (enabled) {
-                document.documentElement.dataset.theme = 'retro';
-                persistThemeMode('retro');
-            } else {
-                delete document.documentElement.dataset.theme;
-                persistThemeMode('default');
-            }
-
-            retroModeToggle.checked = enabled;
-            if (retroModeState) {
-                retroModeState.textContent = enabled ? 'ON' : 'OFF';
-                retroModeState.dataset.state = enabled ? 'on' : 'off';
-            }
-        }
+        const appMenu = document.querySelector('.app-menu-container');
+        const appMenuTrigger = document.querySelector('.app-menu');
+        const topPopovers = Array.from(document.querySelectorAll('.top-bar details'));
+        const launchStatus = document.getElementById('app-launch-status');
+        const apps = Array.from(appMenu.querySelectorAll('.dropdown-item'), (launcher) => {
+            const panel = document.getElementById(launcher.getAttribute('aria-controls'));
+            const close = panel.querySelector('.app-window-close');
+            const initialFocus = panel.querySelector('[data-initial-focus]') ?? close;
+            return { launcher, panel, close, initialFocus };
+        });
+        let pendingLaunch;
 
         function updateClock() {
             const now = new Date();
             clockEl.textContent = now.toLocaleString('ru-RU', CLOCK_OPTIONS).replace(',', '');
-            
-            const active = toggles.find(t => t.checked);
-            if (active && active.id) {
-                const appName = active.id.split('-')[0];
-                appMenu.textContent = appName.charAt(0).toUpperCase() + appName.slice(1);
+        }
+
+        function showApp(selected) {
+            for (const app of apps) {
+                const open = app === selected;
+                app.panel.hidden = !open;
+                app.launcher.setAttribute('aria-expanded', String(open));
+            }
+            if (!selected || !topPopovers.some((popover) => popover.open)) {
+                (selected?.initialFocus ?? appMenuTrigger).focus();
             }
         }
-        
+
+        function closeAppMenu() {
+            pendingLaunch = undefined;
+            launchStatus.textContent = '';
+            appMenu.open = false;
+        }
+
+        function closePopover(popover) {
+            if (popover === appMenu) {
+                closeAppMenu();
+            } else {
+                popover.open = false;
+            }
+        }
+
+        async function launchApp(app) {
+            const modulePath = app.launcher.dataset.module;
+            if (modulePath) {
+                const fromMenu = appMenu.open;
+                if (pendingLaunch?.app === app && pendingLaunch.fromMenu === fromMenu) return;
+                const launch = { app, fromMenu };
+                pendingLaunch = launch;
+                launchStatus.textContent = '';
+                try {
+                    const { prepare } = await import(modulePath);
+                    await prepare();
+                } catch {
+                    if (pendingLaunch === launch) {
+                        pendingLaunch = undefined;
+                        if (!topPopovers.some((popover) => popover.open)) appMenu.open = true;
+                        launchStatus.textContent = `Could not load ${app.launcher.textContent}. Select it to retry.`;
+                    }
+                    return;
+                }
+                if (pendingLaunch !== launch) return;
+                pendingLaunch = undefined;
+                if (appMenu.open !== fromMenu) return;
+            }
+            closeAppMenu();
+            showApp(app);
+        }
+
+        for (const app of apps) {
+            app.launcher.addEventListener('click', () => launchApp(app));
+            app.close.addEventListener('click', () => showApp());
+        }
+        appMenu.addEventListener('toggle', () => {
+            if (!appMenu.open) closeAppMenu();
+        });
+        document.addEventListener('click', (event) => {
+            for (const popover of topPopovers) {
+                if (popover.open && !popover.contains(event.target)) closePopover(popover);
+            }
+        });
+        document.addEventListener('keydown', (event) => {
+            if (event.key !== 'Escape') return;
+
+            const popover = topPopovers.find((item) => item.open);
+            if (popover) {
+                closePopover(popover);
+                popover.querySelector('summary').focus();
+            } else if (apps.some(({ panel }) => !panel.hidden)) {
+                showApp();
+            }
+        });
+
         setInterval(updateClock, 1000);
         updateClock();
-        setRetroMode(document.documentElement.dataset.theme === 'retro');
-
-        toggles.forEach(t => t.addEventListener('change', () => {
-            updateClock();
-            appDropdown.classList.remove('active');
-        }));
-
-        retroModeToggle.addEventListener('change', () => {
-            setRetroMode(retroModeToggle.checked);
-        });
-
-        // Toggle dropdown on click for mobile
-        const handleMenuToggle = (e) => {
-            e.stopPropagation();
-            appDropdown.classList.toggle('active');
-        };
-
-        appMenu.addEventListener('click', handleMenuToggle);
-        menuArrow.addEventListener('click', handleMenuToggle);
-
-        document.addEventListener('click', () => {
-            appDropdown.classList.remove('active');
-        });
+        const startupApp = apps.find(({ launcher }) => launcher.hasAttribute('data-startup'));
+        if (startupApp) launchApp(startupApp);
     </script>
 </body>
 </html>
